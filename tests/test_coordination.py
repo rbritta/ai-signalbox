@@ -502,3 +502,18 @@ class JobTest(JobCase):
         self.assertEqual((code, 'step build closed without --done' in err), (0, True))
         code, _, err = self.line('check', '--end', 'failed', 'broke')
         self.assertEqual((code, err), (0, ''))
+
+
+class SavedTasksTest(Case):
+    def test_every_item_keeps_its_tasks_when_the_card_moves_on(self):
+        s = self.session('ws1', name='alpha')
+        self.act_as(s)
+        for i in range(7):
+            self.assertEqual(self.cli('note', '--item', str(10100 + i), '--task', str(20100 + i), '--phase', 'init', f'item {i}')[0], 0)
+        self.assertEqual(self.cli('note', '--item', '-', '--phase', 'infra', 'infra')[0], 0)
+        saved = self.card(s)['saved_tasks']
+        self.assertEqual(sorted(saved), [str(10100 + i) for i in range(7)])
+        self.assertEqual(sorted(saved['10100']), ['20100'])
+        self.assertEqual(self.cli('note', '--item', '10100', '--phase', 'init', 'back')[0], 0)
+        self.assertEqual(sorted(self.card(s)['tasks']), ['20100'])
+        self.assertNotIn('10100', self.card(s)['saved_tasks'])

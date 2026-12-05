@@ -100,7 +100,8 @@ def note(app, item=None, phase=None, waiting=None, text=None, done=None, pr=None
             if card.get('item') and card.get('tasks'):
                 saved[card['item']] = card['tasks']
             card['tasks'] = saved.pop(item, {}) if item else {}
-            card['saved_tasks'] = dict(list(saved.items())[-5:])
+            # Every item keeps its tasks: the app lists them all with their dates, so none is ever dropped.
+            card['saved_tasks'] = saved
             card.update(task=None, off_guide=None, requested=None)
             if card.get('targets') or card.get('saved_targets') or card.get('target'):
                 saved_t = card.get('saved_targets') or {}

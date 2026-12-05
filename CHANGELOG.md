@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- A card keeps the tasks of every item it moved on from (`saved_tasks`), not only the last five, so a viewer can list
+  every task the session had.
+
 ## [0.2.1] - 2026-11-18
 
 ### Added
